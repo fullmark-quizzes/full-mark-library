@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123a73">
+<title>مكتبة فل مارك</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#123a73; --navy-d:#0b2547; --gold:#c59a3f; --gold-s:#e7cf9b;
+  --cream:#fbf6ea; --paper:#ffffff; --ink:#16233a; --mut:#6d7688; --line:#e9e2d2;
+  --r:16px; --shadow:0 1px 2px rgba(18,35,58,.06), 0 10px 26px rgba(18,35,58,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 400px at 50% -160px, #fff 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,var(--cream) 0%, #fdfbf6 45%, #f7f2e6 100%);
+  color:var(--ink);
+  font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px; line-height:1.55;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---------- رأس الصفحة ---------- */
+.top{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px calc(14px + env(safe-area-inset-top,0)) 16px;
+  padding-top:calc(14px + env(safe-area-inset-top,0));
+  background:rgba(251,246,234,.86);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:10;
+}
+.top .logo{width:104px;height:auto;flex:none}
+.top-t h1{margin:0;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.top-t p{margin:0;font-size:12.5px;color:var(--mut)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 40px;width:100%;flex:1}
+
+/* ---------- البحث ---------- */
+.search{position:relative;margin:0 0 22px}
+.search svg{position:absolute;top:50%;inset-inline-start:14px;transform:translateY(-50%);width:19px;height:19px;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round}
+.search input{
+  width:100%;padding:13px 44px 13px 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:15px;box-shadow:0 1px 2px rgba(18,35,58,.04);
+  outline:none;transition:border-color .15s, box-shadow .15s;
+}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,154,63,.18)}
+.search input::placeholder{color:#9aa1ad}
+
+/* ---------- الرفوف ---------- */
+.shelf{margin:0 0 30px}
+.shelf h2{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 14px;font-size:15px;font-weight:700;color:var(--navy);
+}
+.shelf h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-s),rgba(231,207,155,0))}
+.shelf h2 .n{font-size:12px;font-weight:500;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,152px);justify-content:center;gap:18px 14px}
+
+.book{display:block;border-radius:var(--r);outline:none}
+.book:focus-visible .cover{box-shadow:0 0 0 3px rgba(197,154,63,.55),var(--shadow)}
+
+.cover{
+  position:relative;aspect-ratio:3/4;border-radius:12px 12px 14px 14px;
+  padding:13px 13px 12px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  color:#fff;overflow:hidden;
+  background:linear-gradient(155deg,var(--c1,#123a73) 0%,var(--c2,#0b2547) 100%);
+  box-shadow:var(--shadow);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.book:hover .cover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,35,58,.08),0 16px 32px rgba(18,35,58,.16)}
+.cover::before{ /* كعب الكتاب */
+  content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:9px;
+  background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0));
+}
+.cover::after{ /* لمعة */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%);
+  pointer-events:none;
+}
+.cover .frame-line{position:absolute;inset:7px;border:1px solid rgba(231,207,155,.35);border-radius:7px;pointer-events:none}
+.cover .tag{
+  align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.2px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;padding:3px 8px;backdrop-filter:blur(2px);
+}
+.cover .ttl{
+  font-size:15px;font-weight:800;line-height:1.35;margin-top:auto;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+  text-shadow:0 1px 2px rgba(0,0,0,.18);
+}
+.cover .rule{width:34px;height:2px;background:var(--gold);border-radius:2px;margin:8px 0 6px}
+.cover .mark{font-size:11px;font-weight:700;color:var(--gold-s);letter-spacing:.4px}
+
+.meta{padding:9px 3px 0}
+.meta .name{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);
+}
+.meta .sub{display:block;margin-top:2px;font-size:11.5px;color:var(--mut)}
+
+.empty{margin:40px 0;text-align:center;color:var(--mut);font-size:14px}
+.hidden{display:none!important}
+
+footer{
+  border-top:1px solid var(--line);margin-top:10px;padding:20px 16px calc(26px + env(safe-area-inset-bottom,0));
+  text-align:center;color:var(--mut);font-size:12.5px;
+}
+footer strong{color:var(--navy);font-weight:700}
+
+@media (min-width:560px){
+  .grid{grid-template-columns:repeat(auto-fit,172px);gap:22px 18px}
+  .cover .ttl{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img class="logo" src="logo.webp" alt="فل مارك">
+  <div class="top-t">
+    <h1>مكتبة فل مارك</h1>
+    <p>كتب ومذكرات وكويزات — أ. علاء رمضان</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+    <input id="q" type="search" placeholder="ابحث عن كتاب…" autocomplete="off" aria-label="بحث">
+  </div>
+  <main id="shelves"></main>
+  <p class="empty hidden" id="empty">لا يوجد كتاب بهذا الاسم.</p>
+</div>
+
+<footer>
+  <strong>فل مارك</strong> · أ. علاء رمضان
+</footer>
+
+<script>
+(function(){
+  var shelvesEl = document.getElementById('shelves');
+  var emptyEl = document.getElementById('empty');
+  var qEl = document.getElementById('q');
+  var BOOKS = [];
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  function card(b){
+    var c1 = b.color || '#123a73';
+    var c2 = b.color2 || '#0b2547';
+    var meta = [];
+    if (b.tag) meta.push(b.tag);
+    if (b.pages) meta.push(b.pages + ' صفحة');
+    if (b.sizeMB) meta.push(b.sizeMB + ' م.ب');
+    return '<a class="book" href="reader.html?b=' + encodeURIComponent(b.id) + '">' +
+      '<div class="cover" style="--c1:' + esc(c1) + ';--c2:' + esc(c2) + '">' +
+        '<span class="frame-line"></span>' +
+        (b.tag ? '<span class="tag">' + esc(b.tag) + '</span>' : '<span></span>') +
+        '<span class="ttl">' + esc(b.cover || b.title) + '</span>' +
+        '<span><span class="rule"></span><span class="mark">فل مارك</span></span>' +
+      '</div>' +
+      '<div class="meta"><span class="name">' + esc(b.title) + '</span>' +
+        (meta.length ? '<span class="sub">' + esc(meta.join(' · ')) + '</span>' : '') +
+      '</div></a>';
+  }
+
+  function render(filter){
+    var f = (filter || '').trim();
+    var list = BOOKS.filter(function(b){
+      if (!f) return true;
+      return (b.title + ' ' + (b.subtitle||'') + ' ' + (b.tag||'') + ' ' + (b.shelf||'')).toLowerCase().indexOf(f.toLowerCase()) >= 0;
+    });
+    if (!list.length){ shelvesEl.innerHTML=''; emptyEl.classList.toggle('hidden', !BOOKS.length ? false : true); if(!BOOKS.length) emptyEl.textContent='لا توجد كتب بعد.'; return; }
+    emptyEl.classList.add('hidden');
+    var groups = [], byName = {};
+    list.forEach(function(b){
+      var s = b.shelf || 'الكتب';
+      if (!byName[s]){ byName[s] = {name:s, items:[]}; groups.push(byName[s]); }
+      byName[s].items.push(b);
+    });
+    shelvesEl.innerHTML = groups.map(function(g){
+      return '<section class="shelf"><h2>' + esc(g.name) + '<span class="n">' + g.items.length + '</span></h2>' +
+        '<div class="grid">' + g.items.map(card).join('') + '</div></section>';
+    }).join('');
+  }
+
+  qEl.addEventListener('input', function(){ render(qEl.value); });
+
+  fetch('books.json', {cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      BOOKS = (data && data.books) || [];
+      if (data && data.library && data.library.title) document.title = data.library.title;
+      render('');
+    })
+    .catch(function(){
+      shelvesEl.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      emptyEl.textContent = 'تعذر تحميل قائمة الكتب.';
+    });
+})();
+</script>
+</body>
+</html>

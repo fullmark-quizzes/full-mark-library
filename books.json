@@ -1,0 +1,20 @@
+{
+  "library": {
+    "title": "مكتبة فل مارك",
+    "subtitle": "كتب ومذكرات وكويزات — أ. علاء رمضان",
+    "owner": "أ. علاء رمضان"
+  },
+  "books": [
+    {
+      "id": "appendices-quiz",
+      "title": "ملحقات مقياس الموهبة ‎2025-2026‎",
+      "subtitle": "Appendices of Key Collections — كويز تفاعلي",
+      "cover": "ملحقات مقياس الموهبة",
+      "shelf": "مقياس الموهبة",
+      "tag": "كويز تفاعلي",
+      "type": "html",
+      "file": "appendices-quiz.html",
+      "sizeMB": 4.6
+    }
+  ]
+}
